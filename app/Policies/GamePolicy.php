@@ -16,8 +16,6 @@ class GamePolicy
     /**
      * Determine whether the user can update the model.
      *
-     * @param  \App\Models\User  $user
-     * @param  \App\Models\Game  $game
      * @return \Illuminate\Auth\Access\Response|bool
      */
     public function update(User $user, Game $game)
@@ -30,8 +28,6 @@ class GamePolicy
     /**
      * Determine whether the user can delete the model.
      *
-     * @param  \App\Models\User  $user
-     * @param  \App\Models\Game  $game
      * @return \Illuminate\Auth\Access\Response|bool
      */
     public function delete(User $user, Game $game)
@@ -40,5 +36,4 @@ class GamePolicy
                 ? Response::allow()
                 : Response::deny('No eres el Autor del juego');
     }
-
 }

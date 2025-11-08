@@ -14,6 +14,7 @@ use Illuminate\Database\Eloquent\Factories\Factory;
 class GameFactory extends Factory
 {
     protected $model = Game::class;
+
     /**
      * Define the model's default state.
      *

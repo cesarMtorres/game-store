@@ -7,7 +7,6 @@ namespace App\Providers;
 use App\Models\Game;
 use App\Policies\GamePolicy;
 use Illuminate\Foundation\Support\Providers\AuthServiceProvider as ServiceProvider;
-use Illuminate\Support\Facades\Gate;
 
 class AuthServiceProvider extends ServiceProvider
 {
@@ -17,7 +16,7 @@ class AuthServiceProvider extends ServiceProvider
      * @var array<class-string, class-string>
      */
     protected $policies = [
-         Game::class => GamePolicy::class,
+        Game::class => GamePolicy::class,
     ];
 
     /**

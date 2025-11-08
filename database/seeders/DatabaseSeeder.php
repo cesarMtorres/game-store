@@ -6,11 +6,7 @@ namespace Database\Seeders;
 
 use App\Models\Game;
 use App\Models\User;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
-use Illuminate\Http\File;
-use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Storage;
 
 class DatabaseSeeder extends Seeder
@@ -22,7 +18,7 @@ class DatabaseSeeder extends Seeder
      */
     public function run()
     {
-        //creamos un admin
+        // creamos un admin
         $user = User::factory()->create([
             'username' => 'admin',
             'email' => 'admin@admin.com',
@@ -33,14 +29,14 @@ class DatabaseSeeder extends Seeder
         $json = Storage::get('/data.json');
         $data = json_decode($json);
 
-        foreach ($data->data as $item){
+        foreach ($data->data as $item) {
             Game::create([
                 'name' => $item->name,
                 'user_id' => $user->id,
                 'state' => 'ONLINE',
                 'thumbnail' => $item->thumbnail,
                 'url' => $item->url,
-                'description'  => $item->description,
+                'description' => $item->description,
             ]);
         }
         /*

@@ -23,7 +23,7 @@ return new class extends Migration
             $table->string('url');
             $table->text('description', 1024);
             $table->string('thumbnail')->nullable();
-            $table->string('state'); #TODO pregustar el tipo de status es on/of active/deactive o que
+            $table->string('state'); // TODO pregustar el tipo de status es on/of active/deactive o que
             $table->timestamps();
         });
     }

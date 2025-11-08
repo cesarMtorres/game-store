@@ -6,7 +6,6 @@ namespace Tests\Feature;
 
 use App\Models\Game;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Foundation\Testing\WithFaker;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
@@ -25,7 +24,7 @@ class GameTest extends TestCase
             'description' => 'Adipisicing aperiam ipsum animi consequuntur unde',
             'url' => 'http://www.promarketing.com',
             'thumbnail' => $file,
-            'status' => 'ONLINE'
+            'status' => 'ONLINE',
         ]);
 
         $response->assertOk();

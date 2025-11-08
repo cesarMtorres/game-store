@@ -28,13 +28,11 @@ class UpdateGameRequest extends FormRequest
     {
         return [
             'name' => ['max:255'], // Rule::unique('games','name')->ignore($this->id)] ,
-            'url' => ['required','regex:/\b(?:(?:https?|ftp):\/\/|www\.)[-a-z0-9+&@#\/%?=~_|!:,.;]*[-a-z0-9+&@#\/%=~_|]/i'],
+            'url' => ['required', 'regex:/\b(?:(?:https?|ftp):\/\/|www\.)[-a-z0-9+&@#\/%?=~_|!:,.;]*[-a-z0-9+&@#\/%=~_|]/i'],
             'description' => 'required|max:1024',
             'thumbnail' => 'image|mimes:jpg,png,jpeg,gif,svg|max:2048',
             'state' => 'required',
         ];
-
-
 
     }
 }
