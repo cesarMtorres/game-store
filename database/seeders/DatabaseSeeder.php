@@ -32,14 +32,14 @@ class DatabaseSeeder extends Seeder
         $data = json_decode($json);
 
         foreach ($data->data as $item){
-            Game::create(array(
+            Game::create([
                 'name' => $item->name,
                 'user_id' => $user->id,
                 'state' => 'ONLINE',
                 'thumbnail' => $item->thumbnail,
                 'url' => $item->url,
                 'description'  => $item->description,
-            ));
+            ]);
         }
         /*
          *Game::factory(3)->create([
