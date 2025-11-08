@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Database\Factories;
 
 use App\Models\Game;
@@ -12,6 +14,7 @@ use Illuminate\Database\Eloquent\Factories\Factory;
 class GameFactory extends Factory
 {
     protected $model = Game::class;
+
     /**
      * Define the model's default state.
      *

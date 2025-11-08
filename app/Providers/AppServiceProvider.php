@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Providers;
 
 use Illuminate\Support\Facades\Schema;
@@ -24,6 +26,6 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot()
     {
-        Schema::defaultstringLength(191); # si tiene mysql desactualizado esto evitara problemas al hacer migrate
+        Schema::defaultstringLength(191); // si tiene mysql desactualizado esto evitara problemas al hacer migrate
     }
 }

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Http\Controllers;
 
 use App\Http\Requests\SessionsRequest;
@@ -13,24 +15,25 @@ class SessionsController extends Controller
     {
         return view('sessions.create');
     }
+
     public function store(SessionsRequest $request)
     {
         $attributes = $request->validated();
-        if (! Auth::attempt($attributes))
-        {
+        if (! Auth::attempt($attributes)) {
             throw ValidationException::withMessages([
-                'email' => 'Your provider credentials could not be verified.'
+                'email' => 'Your provider credentials could not be verified.',
             ]);
 
         }
         session()->regenerate();
-        return redirect('/')->with('success','Bienvenido');
+
+        return redirect('/')->with('success', 'Bienvenido');
     }
 
     public function destroy()
     {
         Auth::logout();
 
-        return redirect('/')->with('success','Hasta Pronto');
+        return redirect('/')->with('success', 'Hasta Pronto');
     }
 }

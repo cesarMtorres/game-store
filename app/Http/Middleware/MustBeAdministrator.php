@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Http\Middleware;
 
 use Closure;
@@ -12,16 +14,16 @@ class MustBeAdministrator
     /**
      * Handle an incoming request.
      *
-     * @param  \Illuminate\Http\Request  $request
      * @param  \Closure(\Illuminate\Http\Request): (\Illuminate\Http\Response|\Illuminate\Http\RedirectResponse)  $next
      * @return \Illuminate\Http\Response|\Illuminate\Http\RedirectResponse
      */
     public function handle(Request $request, Closure $next)
     {
         // si no es admin mostrar forbidden
-        if (! auth::user()?->username == "admin"){
+        if (! auth::user()?->username == 'admin') {
             abort(Response::HTTP_FORBIDDEN);
         }
+
         return $next($request);
     }
 }
